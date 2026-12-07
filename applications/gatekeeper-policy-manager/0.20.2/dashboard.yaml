@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gatekeeper-policy-manager-dashboard-info
+  namespace: ${workspaceNamespace}
+  labels:
+    kommander.d2iq.io/application: gatekeeper-policy-manager
+data:
+  dashboardLink: "/mdr/gpm/"
+  docsLink: "https://github.com/sighupio/gatekeeper-policy-manager"
+  name: Gatekeeper Policy Manager
+  version: 0.20.2

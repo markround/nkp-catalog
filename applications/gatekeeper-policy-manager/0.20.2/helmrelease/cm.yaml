@@ -1,0 +1,42 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${releaseName}-config-defaults
+  namespace: ${releaseNamespace}
+data:
+  values.yaml: |
+    ---
+    config:
+      # TLS is terminated by the NKP Traefik ingress, so GPM is served over
+      # https. This marks the session cookie Secure.
+      preferredURLScheme: https
+      # Gatekeeper runs in the workspace namespace in NKP. Reading events from
+      # there only replaces the chart's cluster-wide read on events with a Role
+      # in that namespace.
+      eventsNamespace: ${workspaceNamespace}
+
+    # Served under /mdr/gpm on the shared NKP hostname. GPM prefixes the paths
+    # it hands the browser (assets, links, redirects) with this, and the
+    # ingress strips it again before requests reach GPM.
+    extraEnvs:
+      - name: GPM_BASE_PATH
+        value: /mdr/gpm
+
+    # Exposed via the NKP Traefik ingress, which terminates TLS. No host is
+    # set, so it answers on any hostname the ingress controller serves, like
+    # NKP's own /dkp/... ingresses. Requests are authenticated by NKP's
+    # forward auth (the workspace's forwardauth middleware) first, then the
+    # /mdr/gpm prefix is stripped.
+    ingress:
+      enabled: true
+      ingressClassName: kommander-traefik
+      annotations:
+        traefik.ingress.kubernetes.io/router.tls: "true"
+        traefik.ingress.kubernetes.io/router.middlewares: ${workspaceNamespace}-forwardauth@kubernetescrd,${releaseNamespace}-gatekeeper-policy-manager-stripprefix@kubernetescrd
+        ingress.kubernetes.io/auth-response-headers: X-Forwarded-User
+      hosts:
+        - host: ""
+          paths:
+            - /mdr/gpm
+          pathType: Prefix

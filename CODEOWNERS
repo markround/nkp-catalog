@@ -10,6 +10,7 @@
 /applications/eck-elasticsearch @markround
 /applications/eck-kibana @markround
 /applications/eck-operator @markround
+/applications/gatekeeper-policy-manager @markround
 /applications/gitlab @markround
 /applications/k10 @markround
 /applications/mdr-common @markround

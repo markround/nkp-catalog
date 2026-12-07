@@ -2,7 +2,9 @@
 
 ## [Unreleased]
 
-- Nothing yet...
+### Added
+
+- [Gatekeeper Policy Manager](applications/gatekeeper-policy-manager/0.20.2/) `0.20.2` (GPM `v2.1.2`) - read-only web UI for NKP's Gatekeeper policies, served under `/mdr/gpm` behind NKP's login.
 
 ## [0.4.0] - 2026-11-27
 

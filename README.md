@@ -31,6 +31,7 @@ My personal set of catalog applications for the Nutanix NKP platform. It serves 
 | [ECK Elasticsearch](applications/eck-elasticsearch/0.20.0/) | 0.20.0 | observability | `https://helm.elastic.co` |
 | [ECK Kibana](applications/eck-kibana/0.20.0/) | 0.20.0 | observability | `https://helm.elastic.co` |
 | [ECK Operator](applications/eck-operator/3.5.0/) | 3.5.0 | observability | `https://helm.elastic.co` |
+| [Gatekeeper Policy Manager](applications/gatekeeper-policy-manager/0.20.2/) | 0.20.2 | security | `oci://quay.io/sighup/charts/gatekeeper-policy-manager` |
 | [GitLab](applications/gitlab/9.11.16/) | 9.11.16 | general | `oci://registry.gitlab.com/charts/charts.gitlab.io/release/gitlab` |
 | [Kasten K10](applications/k10/9.0.5-mdr.7/) | 9.0.5-mdr.7 | backup | `https://charts.kasten.io/` |
 | [MDR Common](applications/mdr-common/0.1.0/) | 0.1.0 | general | _(plain manifests)_ |
@@ -53,6 +54,7 @@ A few notes on the less obvious/non-upstream project entries:
 * **Arcadians** - a retro Galaxian-style game ([original](https://github.com/jdtate101/Arcadians) by James Tate, [my fork](https://github.com/markround/Arcadians)) packaged as a stateful demo app: a HTML5 frontend, a FastAPI backend and a PostgreSQL database for persistent high scores. Used to demo backup/restore and migration of stateful workloads. Always deploys into the `retro-game` namespace.
 * **ECK Elasticsearch** - a single-node demo Elasticsearch cluster (based on the ECK quickstart) deployed with Elastic's `eck-elasticsearch` Helm chart, so node count, resources, storage etc. can be customised through Helm values. It declares a dependency on `eck-operator`.
 * **ECK Kibana** - a single Kibana instance deployed with Elastic's `eck-kibana` Helm chart, connected to the ECK Elasticsearch cluster. It is served under `/mdr/kibana` through the NKP Traefik ingress, with a link on the NKP dashboard. It declares dependencies on `eck-operator` and `eck-elasticsearch`.
+* **Gatekeeper Policy Manager** - a read-only web UI for the Gatekeeper that NKP deploys into the workspace namespace. It is served under `/mdr/gpm` through the NKP Traefik ingress, behind NKP's own login (forward auth), with a link on the NKP dashboard.
 * **MDR Common** - a demo app to show how you could deploy shared manifests you want available on all clusters (currently just a demo CA certificate secret).
 * **MDR Demo** - a trivial Nginx app used to show ingress and dashboard capabilities. It declares a dependency on `mdr-common`.
 * **VictoriaMetrics Single** - a single-node VictoriaMetrics instance (a `VMSingle` resource) deployed into the workspace namespace. It declares a dependency on `victoria-metrics-operator`.
