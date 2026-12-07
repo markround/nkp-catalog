@@ -1,0 +1,14 @@
+---
+# GPM is served under /mdr/gpm (GPM_BASE_PATH) but matches its routes at the
+# root, so the prefix must be stripped before requests reach it. NKP's own
+# stripprefixes middleware has a fixed list of /dkp/... prefixes, so GPM needs
+# its own.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: gatekeeper-policy-manager-stripprefix
+  namespace: ${releaseNamespace}
+spec:
+  stripPrefix:
+    prefixes:
+      - /mdr/gpm
