@@ -220,3 +220,69 @@ jobs:
             gh release create "$TAG" --title "$TAG" --verify-tag \
               --notes-file release-notes.md $GENERATE_NOTES
           fi
+
+  # Render the catalog website (site/) from the tagged tree, so it only ever
+  # shows released applications. Only for tag pushes, once the bundle for that
+  # tag has been pushed.
+  build-site:
+    runs-on: ubuntu-latest
+    needs: push-catalog-bundle
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Keep the version in step with mise.toml. The bundler cache is left off
+      # as this workflow publishes, and a cache can be written from any branch.
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "4.0.10"
+
+      - name: Install gems
+        working-directory: site
+        env:
+          BUNDLE_FROZEN: "true"
+        run: bundle install
+
+      # CATALOG_TAG sets the release used in the install instructions
+      - name: Build site
+        working-directory: site
+        env:
+          CATALOG_TAG: ${{ github.ref_name }}
+        run: bundle exec bin/build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: public
+
+  # Waits for the GitHub release too, so the site never links to a release
+  # that doesn't exist yet. The github-pages environment must allow
+  # deployments from tags (Settings -> Environments -> github-pages).
+  deploy-site:
+    runs-on: ubuntu-latest
+    needs:
+      - build-site
+      - create-release
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      pages: write     # to deploy to GitHub Pages
+      id-token: write  # to prove the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # Deployments queue rather than cancel each other part way through
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
