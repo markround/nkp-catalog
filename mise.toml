@@ -7,3 +7,16 @@
 [tools]
 zizmor = "1.32.0"
 gitleaks = "8.30.1"
+ruby = "4.0.10"
+
+# Catalog website, rendered from applications/ by the Ruby code in site/.
+[tasks."site:build"]
+description = "Render the catalog to a static HTML site in public/"
+dir = "site"
+run = ["bundle install --quiet", "bundle exec bin/build"]
+
+[tasks."site:serve"]
+description = "Build the catalog site and preview it at http://127.0.0.1:8000/"
+dir = "site"
+depends = ["site:build"]
+run = "bundle exec bin/serve"

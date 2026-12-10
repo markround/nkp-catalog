@@ -1,0 +1,69 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1 class="hero__title"><%= h(config["tagline"]) %></h1>
+      <p class="hero__intro"><%= h(config["intro"]) %></p>
+      <div class="button-row">
+        <a class="button button--filled" href="<%= url("install.html") %>">
+          <%= icon(:download) %>Install the catalog
+        </a>
+        <a class="button button--outlined" href="<%= h(catalog.repository_url) %>" rel="noopener">
+          <%= icon(:github) %>View on GitHub
+        </a>
+      </div>
+    </div>
+    <dl class="stats">
+      <div class="stats__item">
+        <dt>Applications</dt>
+        <dd><%= catalog.applications.size %></dd>
+      </div>
+      <div class="stats__item">
+        <dt>Categories</dt>
+        <dd><%= catalog.categories.size %></dd>
+      </div>
+      <%- if catalog.release_tag -%>
+      <div class="stats__item">
+        <dt>Latest release</dt>
+        <dd><a href="<%= url("changelog.html") %>"><%= h(catalog.release_tag) %></a></dd>
+      </div>
+      <%- end -%>
+    </dl>
+  </div>
+</section>
+
+<section class="container" aria-labelledby="apps-heading">
+  <div class="section-header">
+    <h2 id="apps-heading" class="section-title">Applications</h2>
+    <p class="section-header__count js-only" id="result-count" aria-live="polite"></p>
+  </div>
+
+  <div class="toolbar js-only">
+    <label class="search-field">
+      <%= icon(:search, css: "icon search-field__icon") %>
+      <span class="visually-hidden">Search applications</span>
+      <input type="search" id="search" placeholder="Search applications" autocomplete="off">
+    </label>
+    <div class="chip-row chip-row--filters" role="group" aria-label="Filter by category">
+      <button type="button" class="chip chip--filter" data-filter="" aria-pressed="true">
+        <%= icon(:check, css: "icon chip__check") %>All <span class="chip__count"><%= catalog.applications.size %></span>
+      </button>
+      <%- catalog.categories.each do |category, count| -%>
+      <button type="button" class="chip chip--filter" data-filter="<%= h(category) %>" aria-pressed="false">
+        <%= icon(:check, css: "icon chip__check") %><%= h(humanize(category)) %> <span class="chip__count"><%= count %></span>
+      </button>
+      <%- end -%>
+    </div>
+  </div>
+
+  <ul class="app-grid" id="app-grid">
+    <%- catalog.applications.each do |app| -%>
+    <%= render "app_card", app: app %>
+    <%- end -%>
+  </ul>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <%= icon(:search, css: "icon empty-state__icon") %>
+    <p>No applications match your search.</p>
+    <button type="button" class="button button--text" id="clear-filters">Clear filters</button>
+  </div>
+</section>

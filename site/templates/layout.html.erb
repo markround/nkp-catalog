@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= h([title, catalog.title].compact.join(" · ")) %></title>
+  <meta name="description" content="<%= h(config["tagline"]) %>">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="<%= url("assets/favicon.svg") %>" type="image/svg+xml">
+  <link rel="stylesheet" href="<%= url("assets/style.css") %>">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <%= render "app_bar", nav: nav %>
+  <main id="main">
+<%= content %>
+  </main>
+  <%= render "footer" %>
+  <template id="icon-copy"><%= icon(:content_copy) %></template>
+  <template id="icon-done"><%= icon(:check) %></template>
+  <script src="<%= url("assets/catalog.js") %>" defer></script>
+</body>
+</html>

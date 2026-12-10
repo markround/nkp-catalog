@@ -1,0 +1,23 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Serves the built site for local preview: bin/serve [--port PORT]
+
+require "bundler/setup"
+require "optparse"
+require "webrick"
+
+root = File.expand_path("../../public", __dir__)
+port = 8000
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: bin/serve [--port PORT]"
+  opts.on("-p", "--port PORT", Integer, "Port to listen on (default: #{port})") { |p| port = p }
+end.parse!
+
+abort "#{root} does not exist, run bin/build first" unless Dir.exist?(root)
+
+server = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: port, DocumentRoot: root)
+trap("INT") { server.shutdown }
+puts "Serving #{root} at http://127.0.0.1:#{port}/"
+server.start

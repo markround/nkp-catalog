@@ -1,0 +1,8 @@
+<%# An application's icon in a tile, or its initials if it has no icon. -%>
+<span class="app-icon app-icon--<%= size %>">
+  <%- if app.icon_data_uri -%>
+  <img src="<%= app.icon_data_uri %>" alt="" loading="lazy">
+  <%- else -%>
+  <span class="app-icon__initials" aria-hidden="true"><%= h(app.initials) %></span>
+  <%- end -%>
+</span>

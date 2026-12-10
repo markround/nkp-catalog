@@ -1,0 +1,24 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Renders the catalog in applications/ to a static HTML site.
+#
+#   bin/build [--output DIR]
+#
+# The output defaults to public/ at the repository root. Set CATALOG_TAG to
+# use a specific release tag in the install instructions, instead of the
+# newest release in CHANGELOG.md.
+
+require "bundler/setup"
+require "optparse"
+require_relative "../lib/catalog_site"
+
+root = File.expand_path("../..", __dir__)
+output = File.join(root, "public")
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: bin/build [--output DIR]"
+  opts.on("-o", "--output DIR", "Output directory (default: #{output})") { |d| output = File.expand_path(d) }
+end.parse!
+
+CatalogSite::Builder.new(root:, output:).build

@@ -1,0 +1,53 @@
+<%-
+  tag = catalog.release_tag || "<TAG>"
+  create_command = ->(ref) {
+    "nkp create catalog-collection \\\n  --url #{config["collection_url"]} \\\n  --tag #{ref} \\\n  --workspace #{config["workspace"]}"
+  }
+-%>
+<div class="container container--narrow">
+  <header class="page-header">
+    <h1 class="page-title">Installation</h1>
+    <p class="page-lead">Register the catalog collection on your NKP management cluster, then enable applications per workspace from the NKP UI.</p>
+  </header>
+
+  <div class="callout callout--warning" role="note">
+    <%= icon(:warning, css: "icon callout__icon") %>
+    <p><%= h(config["disclaimer"]) %></p>
+  </div>
+
+  <section class="card prose" aria-labelledby="requirements">
+    <h2 id="requirements">Requirements</h2>
+    <ul>
+      <li><strong>NKP Ultimate</strong>. Custom catalogs can't be added on lower licence tiers.</li>
+      <li>Tested on <strong>NKP <%= h(config["nkp_min_version"]) %></strong> and later.</li>
+      <li>The <code>nkp</code> CLI, and <code>kubectl</code> access to the management cluster.</li>
+    </ul>
+    <p>All applications are workspace-scoped. Deploying the collection into <code><%= h(config["workspace"]) %></code> makes the catalog available across all workspaces and projects.</p>
+  </section>
+
+  <section class="card prose" aria-labelledby="install">
+    <h2 id="install">Install a release</h2>
+    <p>Released tags have (theoretically!) less chance of breakage. To install the latest release<%= ", #{h(tag)}," if catalog.release_tag %> run:</p>
+    <%= render "code_block", label: "Latest release", code: create_command.(tag) %>
+    <p>Other releases are listed on the <a href="<%= h(catalog.repository_url) %>/releases" rel="noopener">releases page</a>, and you can see what changed in the <a href="<%= url("changelog.html") %>">changelog</a>.</p>
+
+    <h3 id="install-main">Track <code><%= h(catalog.branch) %></code></h3>
+    <p>Alternatively, you can install using the <code><%= h(catalog.branch) %></code> branch if you want to preview new applications and updates. It should work, but is not fully validated:</p>
+    <%= render "code_block", label: "Latest code", code: create_command.(catalog.branch) %>
+
+    <p>Add <code>--dry-run</code> to either command to print the generated resources instead of applying them.</p>
+  </section>
+
+  <section class="card prose" aria-labelledby="enable">
+    <h2 id="enable">Enable applications</h2>
+    <p>Once the collection is registered, the applications show up in the NKP UI under <strong>Applications</strong>, where they can be enabled per workspace. Each application's page in this catalog describes any values you must set, such as hostnames, and what to do after it is deployed.</p>
+    <p><a href="<%= url("index.html") %>">Browse the applications</a></p>
+  </section>
+
+  <section class="card prose" aria-labelledby="upgrading">
+    <h2 id="upgrading">Upgrading</h2>
+    <p>If you installed a tag, patch the collection's <code>OCIRepository</code> on the management cluster to point at a newer tag:</p>
+    <%= render "code_block", label: "Upgrade to #{tag}", code: "kubectl patch \\\n  --type merge \\\n  -n kommander \\\n  ocirepository catalog-collection \\\n  --patch '{\"spec\": {\"ref\":{\"tag\":\"#{tag}\"}}}'" %>
+    <p>Check the <a href="<%= url("changelog.html") %>">changelog</a> before upgrading: entries in <strong>bold</strong> call out changes that need action, such as moved URLs or namespaces.</p>
+  </section>
+</div>

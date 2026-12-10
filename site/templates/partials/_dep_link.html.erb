@@ -1,0 +1,10 @@
+<%# A dependency, linked to its page if it is in this catalog. -%>
+<%- dep = catalog[slug] -%>
+<%- if dep -%>
+<a class="dep" href="<%= app_url(dep) %>">
+  <%= render "app_icon", app: dep, size: "sm" %>
+  <span><%= h(dep.name) %></span>
+</a>
+<%- else -%>
+<span class="dep dep--missing"><code><%= h(slug) %></code> (not in this catalog)</span>
+<%- end -%>

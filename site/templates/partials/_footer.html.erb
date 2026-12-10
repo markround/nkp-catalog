@@ -1,0 +1,30 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__about">
+      <p class="footer__title"><%= h(catalog.title) %></p>
+      <p><%= h(config["disclaimer"]) %></p>
+    </div>
+    <nav class="footer__links" aria-label="Project links">
+      <p class="footer__heading">Project</p>
+      <ul>
+        <%- Array(config["links"]).each do |link| -%>
+        <li><%= external_link(link["url"], link["label"]) %></li>
+        <%- end -%>
+      </ul>
+    </nav>
+    <nav class="footer__links" aria-label="Documentation">
+      <p class="footer__heading">Documentation</p>
+      <ul>
+        <li><a href="<%= url("install.html") %>">Installation</a></li>
+        <li><a href="<%= url("install.html#upgrading") %>">Upgrading</a></li>
+        <li><a href="<%= url("changelog.html") %>">Changelog</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="footer__meta">
+    <%- if catalog.release_tag -%>
+    Latest release <%= h(catalog.release_tag) %><%= " (#{h(catalog.release_date)})" if catalog.release_date %>.
+    <%- end -%>
+    Generated <%= Time.now.utc.strftime("%Y-%m-%d %H:%M UTC") %>.
+  </p>
+</footer>

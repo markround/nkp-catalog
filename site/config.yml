@@ -1,0 +1,39 @@
+# Settings for the generated catalog site. Paths are relative to the
+# repository root.
+title: MDR NKP Catalog
+tagline: Catalog applications for the Nutanix Kubernetes Platform
+intro: >-
+  A personal collection of catalog applications for NKP that
+  aren't (yet!) in the stock NKP catalog.
+
+# Used for "view source" links, and to build links to tagged trees in the
+# changelog.
+repository_url: https://github.com/markround/nkp-catalog
+branch: main
+
+# Where the catalog collection is published, used in the install commands.
+collection_url: oci://ghcr.io/markround/nkp-catalog/catalog/collection
+workspace: kommander-workspace
+
+# Minimum NKP version the catalog has been tested on.
+nkp_min_version: "2.18"
+
+applications_dir: applications
+changelog: CHANGELOG.md
+
+# Links shown in the footer. "Installation", "Changelog" and the repository
+# are always linked from the top bar.
+links:
+  - label: GitHub repository
+    url: https://github.com/markround/nkp-catalog
+  - label: Releases
+    url: https://github.com/markround/nkp-catalog/releases
+  - label: Report an issue
+    url: https://github.com/markround/nkp-catalog/issues
+  - label: README
+    url: https://github.com/markround/nkp-catalog#readme
+
+disclaimer: >-
+  Please note: Nothing in here is "official" and it is provided without any warranty. It is
+  not supported, endorsed by, or otherwise connected to Nutanix or any of the
+  software products packaged within. Use it at your own risk!

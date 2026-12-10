@@ -1,0 +1,119 @@
+<%- required_by = catalog.required_by(app) -%>
+<div class="container">
+  <a class="back-link" href="<%= url("index.html") %>"><%= icon(:arrow_back) %>All applications</a>
+
+  <header class="app-header">
+    <%= render "app_icon", app: app, size: "lg" %>
+    <div class="app-header__text">
+      <h1 class="app-header__name"><%= h(app.name) %></h1>
+      <p class="app-header__description"><%= h(app.description) %></p>
+      <div class="chip-row">
+        <span class="chip chip--version"><%= h(app.version) %></span>
+        <%- app.categories.each do |category| -%>
+        <a class="chip chip--category" href="<%= url("index.html") %>?category=<%= u(category) %>"><%= h(humanize(category)) %></a>
+        <%- end -%>
+      </div>
+    </div>
+  </header>
+
+  <div class="detail-layout">
+    <article class="card prose">
+<%= app.overview.strip.empty? ? "<p>No overview provided.</p>" : markdown(app.overview) %>
+    </article>
+
+    <aside class="detail-sidebar">
+      <section class="card side-card" aria-labelledby="details-heading">
+        <h2 id="details-heading" class="side-card__title"><%= icon(:info) %>Details</h2>
+        <dl class="details">
+          <dt>Version</dt>
+          <dd><code><%= h(app.version) %></code></dd>
+          <dt>Category</dt>
+          <dd><%= h(app.categories.map { |c| humanize(c) }.join(", ")) %></dd>
+          <dt>Scope</dt>
+          <dd><%= h(app.scope.map { |s| humanize(s) }.join(", ")) %></dd>
+          <dt>Licensing</dt>
+          <dd>NKP <%= h(app.licensing.join(", ")) %></dd>
+          <dt>Multiple instances</dt>
+          <dd><%= app.multiple_instances? ? "Allowed" : "Not allowed" %></dd>
+          <%- if app.dashboard_link -%>
+          <dt>NKP dashboard</dt>
+          <dd><code><%= h(app.dashboard_link) %></code></dd>
+          <%- end -%>
+          <%- if app.versions.size > 1 -%>
+          <dt>Other versions</dt>
+          <dd>
+            <%- app.versions.drop(1).each do |version| -%>
+            <a href="<%= h(catalog.source_url(app, version)) %>" rel="noopener"><code><%= h(version) %></code></a>
+            <%- end -%>
+          </dd>
+          <%- end -%>
+        </dl>
+      </section>
+
+      <section class="card side-card" aria-labelledby="chart-heading">
+        <h2 id="chart-heading" class="side-card__title"><%= icon(:layers) %>Packaging</h2>
+        <%- if app.chart -%>
+        <dl class="details">
+          <dt>Helm chart</dt>
+          <dd><code><%= h(app.chart.name) %></code></dd>
+          <dt>Chart version</dt>
+          <dd><code><%= h(app.chart.version) %></code></dd>
+          <dt><%= app.chart.oci? ? "OCI reference" : "Helm repository" %></dt>
+          <dd><code><%= h(app.chart.url) %></code></dd>
+        </dl>
+        <%= render "code_block", label: "Upstream default values", code: app.chart.show_values_command %>
+        <%- else -%>
+        <p class="side-card__text">Deployed from plain Kubernetes manifests in this repository, without a Helm chart.</p>
+        <%- end -%>
+      </section>
+
+      <%- unless app.dependencies.empty? && required_by.empty? -%>
+      <section class="card side-card" aria-labelledby="deps-heading">
+        <h2 id="deps-heading" class="side-card__title"><%= icon(:link) %>Dependencies</h2>
+        <%- unless app.dependencies.empty? -%>
+        <p class="side-card__subtitle">Requires</p>
+        <ul class="dep-list">
+          <%- app.dependencies.each do |slug| -%>
+          <li><%= render "dep_link", slug: slug %></li>
+          <%- end -%>
+        </ul>
+        <%- end -%>
+        <%- unless required_by.empty? -%>
+        <p class="side-card__subtitle">Required by</p>
+        <ul class="dep-list">
+          <%- required_by.each do |other| -%>
+          <li><%= render "dep_link", slug: other.slug %></li>
+          <%- end -%>
+        </ul>
+        <%- end -%>
+      </section>
+      <%- end -%>
+
+      <section class="card side-card" aria-labelledby="links-heading">
+        <h2 id="links-heading" class="side-card__title"><%= icon(:open_in_new) %>Links</h2>
+        <ul class="link-list">
+          <%- if app.docs_link&.match?(%r{\Ahttps?://[^<]+\z}) && !app.docs_link.start_with?(catalog.repository_url) -%>
+          <li><a href="<%= h(app.docs_link) %>" rel="noopener"><%= icon(:info) %>Upstream documentation</a></li>
+          <%- end -%>
+          <li><a href="<%= h(catalog.source_url(app)) %>" rel="noopener"><%= icon(:code) %>Source in the catalog repository</a></li>
+          <%- if app.support_link && !app.support_link.start_with?(catalog.repository_url) -%>
+          <li><a href="<%= h(app.support_link) %>" rel="noopener"><%= icon(:help) %>Support</a></li>
+          <%- end -%>
+          <li><a href="<%= url("install.html") %>"><%= icon(:download) %>Installing the catalog</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <%- if app.default_values -%>
+  <details class="card values-card">
+    <summary>
+      <span class="values-card__title">Catalog default values</span>
+      <span class="values-card__hint">Helm values this catalog sets on top of the chart's own defaults</span>
+    </summary>
+    <div class="code-block code-block--flush">
+      <pre><code class="language-yaml"><%= h(app.default_values) %></code></pre>
+    </div>
+  </details>
+  <%- end -%>
+</div>

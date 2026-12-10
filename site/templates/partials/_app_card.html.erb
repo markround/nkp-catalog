@@ -1,0 +1,23 @@
+<%# An application on the index page, laid out like the cards in the NKP UI's Applications view. -%>
+<li class="app-card-item" data-category="<%= h(app.categories.join(" ")) %>" data-search="<%= h(app.search_text) %>">
+  <a class="app-card" href="<%= app_url(app) %>">
+    <div class="app-card__header">
+      <%= render "app_icon", app: app, size: "md" %>
+      <div class="app-card__heading">
+        <h3 class="app-card__name"><%= h(app.name) %></h3>
+        <span class="app-card__version"><%= h(app.version) %></span>
+      </div>
+    </div>
+    <div class="tag-row">
+      <%- app.categories.each do |category| -%>
+      <span class="tag"><%= h(humanize(category)) %></span>
+      <%- end -%>
+      <span class="tag"><%= app.helm? ? "Helm chart" : "Manifests" %></span>
+      <%- unless app.dependencies.empty? -%>
+      <span class="tag" title="Requires <%= h(app.dependencies.join(", ")) %>">Requires <%= app.dependencies.size %></span>
+      <%- end -%>
+    </div>
+    <p class="app-card__description"><%= h(app.description) %></p>
+    <span class="app-card__action">View details</span>
+  </a>
+</li>

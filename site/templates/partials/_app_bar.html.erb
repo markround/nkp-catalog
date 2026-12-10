@@ -1,0 +1,23 @@
+<%-
+  items = [
+    [:apps, "Applications", url("index.html")],
+    [:install, "Installation", url("install.html")],
+    [:changelog, "Changelog", url("changelog.html")]
+  ]
+-%>
+<header class="app-bar">
+  <div class="app-bar__inner">
+    <a class="app-bar__title" href="<%= url("index.html") %>">
+      <%= icon(:layers, css: "icon app-bar__logo") %>
+      <span><%= h(catalog.title) %></span>
+    </a>
+    <nav class="app-bar__nav" aria-label="Main">
+      <%- items.each do |key, label, href| -%>
+      <a href="<%= href %>"<% if key == nav %> aria-current="page"<% end %>><%= label %></a>
+      <%- end -%>
+      <a class="app-bar__icon-link" href="<%= h(catalog.repository_url) %>" rel="noopener" title="Source on GitHub">
+        <%= icon(:github, label: "Source on GitHub") %>
+      </a>
+    </nav>
+  </div>
+</header>

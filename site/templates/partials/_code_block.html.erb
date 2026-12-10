@@ -1,0 +1,7 @@
+<%# A shell command with a copy button (added by catalog.js). -%>
+<div class="code-block">
+  <%- if defined?(label) && label -%>
+  <div class="code-block__label"><%= h(label) %></div>
+  <%- end -%>
+  <pre><code><%= h(code) %></code></pre>
+</div>
