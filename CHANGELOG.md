@@ -4,6 +4,12 @@
 
 - Nothing yet...
 
+## [0.4.2] - 2026-12-10
+
+### Added
+
+- Preview site at [https://markround.github.io/nkp-catalog/](https://markround.github.io/nkp-catalog/) where you can browse the catalog, vierw configuration details etc. 
+
 ## [0.4.1] - 2026-12-10
 
 ### Added
