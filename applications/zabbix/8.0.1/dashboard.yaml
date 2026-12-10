@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zabbix-dashboard-info
+  namespace: ${workspaceNamespace}
+  labels:
+    kommander.d2iq.io/application: zabbix
+data:
+  dashboardLink: "/mdr/zabbix/"
+  docsLink: "https://www.zabbix.com/documentation/current/"
+  name: Zabbix
+  version: "${appVersion}"

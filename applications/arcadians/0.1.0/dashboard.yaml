@@ -10,4 +10,4 @@ data:
   dashboardLink: "/arcadians/"
   docsLink: "https://github.com/markround/nkp-catalog"
   name: Arcadians
-  version: 0.1.0
+  version: "${appVersion}"

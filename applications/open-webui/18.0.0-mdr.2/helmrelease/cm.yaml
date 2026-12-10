@@ -41,5 +41,4 @@ data:
           dashboardLink: "https://{{ .Values.ingress.host }}/"
           docsLink: "https://docs.openwebui.com/"
           name: Open WebUI
-          # Catalog application version, update on every version bump
-          version: "18.0.0-mdr.2"
+          version: "${appVersion}"

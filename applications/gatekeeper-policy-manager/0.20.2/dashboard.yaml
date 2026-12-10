@@ -10,4 +10,4 @@ data:
   dashboardLink: "/mdr/gpm/"
   docsLink: "https://github.com/sighupio/gatekeeper-policy-manager"
   name: Gatekeeper Policy Manager
-  version: 0.20.2
+  version: "${appVersion}"

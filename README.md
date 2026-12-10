@@ -42,6 +42,7 @@ My personal set of catalog applications for the Nutanix NKP platform. It serves 
 | [VictoriaMetrics Operator](applications/victoria-metrics-operator/0.68.2/) | 0.68.2 | observability | `oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-operator` |
 | [VictoriaMetrics Single](applications/vmsingle/0.1.4/) | 0.1.4 | observability | _(plain manifests)_ |
 | [Whereabouts](applications/whereabouts/0.9.4/) | 0.9.4 | networking | `oci://ghcr.io/k8snetworkplumbingwg/whereabouts-chart` |
+| [Zabbix](applications/zabbix/8.0.1/) | 8.0.1 | observability | `oci://ghcr.io/zabbix-community/charts/zabbix` |
 
 All applications are workspace-scoped and require a NKP Ultimate licence (as you can't add custom catalogs on anything less than NKP Ultimate).
 

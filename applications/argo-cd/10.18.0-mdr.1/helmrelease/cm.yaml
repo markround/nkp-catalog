@@ -90,5 +90,4 @@ data:
           dashboardLink: "https://{{ .Values.global.domain }}/mdr/argo-cd/"
           docsLink: "https://argo-cd.readthedocs.io/en/stable/"
           name: Argo CD
-          # Catalog application version, update on every version bump
-          version: "10.18.0-mdr.1"
+          version: "${appVersion}"

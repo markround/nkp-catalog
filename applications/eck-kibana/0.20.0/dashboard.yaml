@@ -10,4 +10,4 @@ data:
   dashboardLink: "/mdr/kibana/"
   docsLink: "https://github.com/markround/nkp-catalog"
   name: Kibana
-  version: 0.20.0
+  version: "${appVersion}"

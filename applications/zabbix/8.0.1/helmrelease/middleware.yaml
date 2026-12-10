@@ -1,0 +1,27 @@
+---
+# The Zabbix frontend uses relative URLs throughout, so it must be loaded as
+# /mdr/zabbix/ (with the trailing slash) for them to resolve under the prefix.
+# Redirect the bare form first. The replacement is a plain path rather than a
+# URL built from a regex capture group, as Flux substitution would otherwise
+# try to interpret the dollar-brace group reference.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: zabbix-add-slash
+  namespace: ${releaseNamespace}
+spec:
+  redirectRegex:
+    regex: ^https?://[^/]+/mdr/zabbix$
+    replacement: /mdr/zabbix/
+---
+# The frontend is served from the web server root inside the container, so
+# strip the prefix before requests reach it.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: zabbix-stripprefix
+  namespace: ${releaseNamespace}
+spec:
+  stripPrefix:
+    prefixes:
+      - /mdr/zabbix

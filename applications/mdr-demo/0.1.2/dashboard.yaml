@@ -10,4 +10,4 @@ data:
   dashboardLink: "/mdr/demo"
   docsLink: "https://github.com/markround/nkp-catalog"
   name: MDR Demo
-  version: 0.1.2
+  version: "${appVersion}"

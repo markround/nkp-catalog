@@ -1,0 +1,85 @@
+schema: catalog.nkp.nutanix.com/v1/application-metadata
+allowMultipleInstances: false
+category:
+- observability
+description: Enterprise-class open source monitoring for networks, servers and applications
+displayName: Zabbix
+licensing:
+- Ultimate
+scope:
+- workspace
+overview: |-
+  ## Overview
+  [Zabbix](https://www.zabbix.com/) is an open source monitoring solution for networks, servers, virtual machines, applications and cloud services, with alerting, dashboards and auto-discovery.
+
+  This application deploys Zabbix 8.0 into the workspace namespace using the community `zabbix` Helm chart:
+
+  * Zabbix server, with a Zabbix agent 2 sidecar that monitors the server itself
+  * The Zabbix web frontend
+  * The Zabbix web service, used for scheduled PDF reports
+  * A single PostgreSQL instance, with a 20Gi persistent volume from the default StorageClass
+
+  The chart requires Kubernetes 1.34 or later.
+
+  ## Access
+  The frontend is served under `/mdr/zabbix` through the NKP Traefik ingress, which terminates TLS, at:
+
+  ```
+  https://<NKP HOSTNAME>/mdr/zabbix/
+  ```
+
+  A link is also added to the NKP dashboard. No hostname needs to be configured: like NKP's own dashboards, the ingress answers on any hostname the NKP Traefik ingress controller serves.
+
+  ## Initial login
+  The default credentials are:
+
+  * Username: `Admin`
+  * Password: `zabbix`
+
+  Change the password straight after the first login (**User settings -> Profile -> Change password**).
+
+  ## Recommended settings
+  Zabbix uses its frontend URL in links it sends in notifications. Set it in **Administration -> General -> Other -> Frontend URL** to:
+
+  ```
+  https://<NKP HOSTNAME>/mdr/zabbix
+  ```
+
+  The database user and password default to `zabbix` / `zabbix` and are stored in the `zabbix-db-access` Secret. Set `postgresAccess.password` to change them before the first install.
+
+  ## Configuration
+  To monitor the cluster's nodes as well, run the Zabbix agent on every node instead of as a sidecar. This runs a DaemonSet that uses the host network and mounts each node's root filesystem, `/proc` and `/sys` read-only:
+
+  ```
+  zabbixAgent:
+    runAsSidecar: false
+    runAsDaemonSet: true
+  ```
+
+  This application sets the following chart values. Overriding `ingress` replaces it rather than merging with it, so keep these in any override:
+
+  ```
+  postgresql:
+    enabled: true
+    persistence:
+      enabled: true
+      storageSize: 20Gi
+  ingress:
+    enabled: true
+    ingressClassName: kommander-traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.tls: "true"
+      traefik.ingress.kubernetes.io/router.middlewares: <WORKSPACE NAMESPACE>-zabbix-add-slash@kubernetescrd,<WORKSPACE NAMESPACE>-zabbix-stripprefix@kubernetescrd
+    hosts:
+      - host: ""
+        paths:
+          - path: /mdr/zabbix
+            pathType: Prefix
+  ```
+
+  Source code and documentation can be found here:
+
+  * <https://www.zabbix.com/documentation/current/>
+  * <https://github.com/zabbix-community/helm-zabbix>
+icon: PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMzg0LjQgNTEySDEyNy42QzU3LjEgNTEyIDAgNDU0LjkgMCAzODQuNFYxMjcuNkMwIDU3LjEgNTcuMSAwIDEyNy42IDBoMjU2LjhDNDU0LjkgMCA1MTIgNTcuMSA1MTIgMTI3LjZ2MjU2LjhjMCA3MC41LTU3LjEgMTI3LjYtMTI3LjYgMTI3LjYiIHN0eWxlPSJmaWxsOiNjYjI0MTUiLz48cGF0aCBkPSJNMTMxLjEgOTguMXYzOS40aDE5MS4yTDEyNi4yIDM3OS4xdjM0LjhoMjU5LjZ2LTM5LjRIMTg1bDE5NS45LTI0MS42Vjk4LjF6IiBzdHlsZT0iZmlsbDojZmZmIi8+PC9zdmc+
+---
