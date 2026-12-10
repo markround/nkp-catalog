@@ -14,6 +14,9 @@ My personal set of catalog applications for the Nutanix NKP platform. It serves 
 * acting as an example of a fully automated catalog delivery pipeline which can validate, bundle,
   and push to an OCI registry on every commit.
 
+> [!TIP]
+> You can browse the catalog using a web interface, view application configuration and other details at [https://markround.github.io/nkp-catalog/](https://markround.github.io/nkp-catalog/).
+ 
 > [!IMPORTANT]
 > Nothing in here is "official" and it is provided without any warranty. It is not supported,
 > endorsed by, or otherwise connected to Nutanix or any of the software products packaged within.
