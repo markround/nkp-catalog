@@ -16,6 +16,7 @@
 - [Open WebUI](applications/open-webui/19.0.0/) `18.0.0-mdr.2` -> `19.0.0` (Open WebUI `0.13.0` -> `0.14.0`). Open WebUI 0.14.0 includes database migrations: back up its data before upgrading an existing install. See the [release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.0).
 - [Valkey](applications/valkey/1.1.1/) `0.12.1` -> `1.1.1` (Valkey `9.1.3` -> `9.2.2`). Chart 1.x renamed several values: this app now sets `persistence` instead of `dataStorage`, and `extraConfig` instead of `valkeyConfig`. Overrides using the old names must be updated, as the chart refuses to render with them. See the chart's [upgrade notes](https://github.com/valkey-io/valkey-helm/blob/main/valkey/UPGRADE.md).
 - [Vault](applications/vault/0.35.0/) `0.34.1` -> `0.35.0` (Vault `2.0.4` -> `2.2.2`)
+- [VictoriaMetrics Operator](applications/victoria-metrics-operator/0.69.0/) `0.68.2` -> `0.69.0` (operator `v0.75.2` -> `v0.76.0`). Review the operator's [upgrade notes](https://docs.victoriametrics.com/operator/changelog/#v0760) if you use VTAgent, VMEstimator, VMAnomaly or `vmBackup.acceptEULA`.
 
 ## [0.4.2] - 2026-12-10
 
@@ -50,7 +51,7 @@
 - Open WebUI `18.0.0-mdr.1` -> `18.0.0-mdr.2` (chart `18.0.0`, unchanged)
   - `WEBUI_URL` is now `https://<ingress.host>`. The chart previously set it to `http://`, as TLS is terminated by Traefik rather than configured on the ingress, which broke OAuth/SSO redirects and generated links.
   - Added an NKP dashboard link, pointing at `https://<ingress.host>/`.
-- [VictoriaMetrics Operator](applications/victoria-metrics-operator/0.68.2/) `0.68.1` -> `0.68.2` (operator `v0.75.0` -> `v0.75.2`)
+- VictoriaMetrics Operator `0.68.1` -> `0.68.2` (operator `v0.75.0` -> `v0.75.2`)
 
 ## [0.3.0] - 2026-11-11
 
