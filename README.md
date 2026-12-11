@@ -35,7 +35,7 @@ My personal set of catalog applications for the Nutanix NKP platform. It serves 
 | [ECK Kibana](applications/eck-kibana/0.20.0/) | 0.20.0 | observability | `https://helm.elastic.co` |
 | [ECK Operator](applications/eck-operator/3.5.0/) | 3.5.0 | observability | `https://helm.elastic.co` |
 | [Gatekeeper Policy Manager](applications/gatekeeper-policy-manager/0.20.2/) | 0.20.2 | security | `oci://quay.io/sighup/charts/gatekeeper-policy-manager` |
-| [GitLab](applications/gitlab/9.11.16/) | 9.11.16 | general | `oci://registry.gitlab.com/charts/charts.gitlab.io/release/gitlab` |
+| [GitLab](applications/gitlab/9.11.17/) | 9.11.17 | general | `oci://registry.gitlab.com/charts/charts.gitlab.io/release/gitlab` |
 | [Kasten K10](applications/k10/9.0.5-mdr.7/) | 9.0.5-mdr.7 | backup | `https://charts.kasten.io/` |
 | [MDR Common](applications/mdr-common/0.1.0/) | 0.1.0 | general | _(plain manifests)_ |
 | [MDR Demo](applications/mdr-demo/0.1.2/) | 0.1.2 | general | _(plain manifests)_ |

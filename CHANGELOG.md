@@ -6,6 +6,10 @@
 
 - [Netdata](applications/netdata/3.7.185/) `3.7.185` (Netdata `v2.13.0`) - real-time monitoring of nodes, containers and Kubernetes, served under `/mdr/netdata` behind NKP's login. The dashboard is limited to 5 nodes unless connected to a paid Netdata Cloud plan.
 
+### Updated
+
+- [GitLab](applications/gitlab/9.11.17/) `9.11.16` -> `9.11.17` (GitLab `18.11.15`)
+
 ## [0.4.2] - 2026-12-10
 
 ### Added
@@ -72,7 +76,7 @@
 
 ### Updated
 
-- [GitLab](applications/gitlab/9.11.16/) `9.0.2` -> `9.11.16`
+- GitLab `9.0.2` -> `9.11.16`
 
 ## [0.1.0] - 2026-10-23
 
