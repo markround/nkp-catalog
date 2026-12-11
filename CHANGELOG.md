@@ -9,6 +9,7 @@
 ### Updated
 
 - [Argo CD](applications/argo-cd/10.20.9/) `10.18.0-mdr.1` -> `10.20.9` (Argo CD `v3.6.1` -> `v3.6.6`)
+- [ECK Elasticsearch](applications/eck-elasticsearch/0.21.0/) `0.20.0` -> `0.21.0` (Elasticsearch `9.5.6`, unchanged)
 - [ECK Operator](applications/eck-operator/3.6.0/) `3.5.0` -> `3.6.0`
 - [GitLab](applications/gitlab/9.11.17/) `9.11.16` -> `9.11.17` (GitLab `18.11.15`)
 
@@ -70,7 +71,7 @@
 
 ### Added
 
-- [ECK Elasticsearch](applications/eck-elasticsearch/0.20.0/) `0.20.0`
+- ECK Elasticsearch `0.20.0`
 - [ECK Kibana](applications/eck-kibana/0.20.0/) `0.20.0`
 - Open WebUI `18.0.0`
 - [Valkey](applications/valkey/0.12.1/) `0.12.1`

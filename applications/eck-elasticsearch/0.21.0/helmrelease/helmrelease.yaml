@@ -20,7 +20,7 @@ spec:
         kind: HelmRepository
         name: ${releaseName}-repository
         namespace: ${releaseNamespace}
-      version: 0.20.0
+      version: 0.21.0
   install:
     createNamespace: true
     remediation:
