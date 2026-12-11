@@ -20,7 +20,7 @@ spec:
         kind: HelmRepository
         name: ${releaseName}-repository
         namespace: ${releaseNamespace}
-      version: 3.5.0
+      version: 3.6.0
   install:
     crds: CreateReplace
     createNamespace: true

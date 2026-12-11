@@ -9,6 +9,7 @@
 ### Updated
 
 - [Argo CD](applications/argo-cd/10.20.9/) `10.18.0-mdr.1` -> `10.20.9` (Argo CD `v3.6.1` -> `v3.6.6`)
+- [ECK Operator](applications/eck-operator/3.6.0/) `3.5.0` -> `3.6.0`
 - [GitLab](applications/gitlab/9.11.17/) `9.11.16` -> `9.11.17` (GitLab `18.11.15`)
 
 ## [0.4.2] - 2026-12-10
@@ -126,7 +127,7 @@
 
 - Argo CD `10.7.2`
 - Dynatrace Operator `1.6.1`
-- [ECK Operator](applications/eck-operator/3.5.0/) `3.5.0`
+- ECK Operator `3.5.0`
 - GitLab `9.0.2`
 
 ## [0.0.2] - 2026-09-04
