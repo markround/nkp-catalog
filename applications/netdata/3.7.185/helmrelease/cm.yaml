@@ -14,16 +14,28 @@ data:
     initContainersImage:
       pullPolicy: IfNotPresent
 
-    # Opt out of Netdata's anonymous usage statistics
+    # Opt out of Netdata's anonymous usage statistics by mounting the opt-out
+    # marker file from the chart's config ConfigMap. Setting DO_NOT_TRACK
+    # instead makes the image's entrypoint create the file itself, which
+    # fails in the parent as it runs as a non-root user, so it crash-loops.
     parent:
-      env:
-        DO_NOT_TRACK: "1"
+      configs:
+        opt-out-from-anonymous-statistics:
+          enabled: true
+          path: /etc/netdata/.opt-out-from-anonymous-statistics
+          data: ""
     child:
-      env:
-        DO_NOT_TRACK: "1"
+      configs:
+        opt-out-from-anonymous-statistics:
+          enabled: true
+          path: /etc/netdata/.opt-out-from-anonymous-statistics
+          data: ""
     k8sState:
-      env:
-        DO_NOT_TRACK: "1"
+      configs:
+        opt-out-from-anonymous-statistics:
+          enabled: true
+          path: /etc/netdata/.opt-out-from-anonymous-statistics
+          data: ""
 
     # Exposed via the NKP Traefik ingress, which terminates TLS, under
     # /mdr/netdata on the shared NKP hostname, behind NKP's login. No host is

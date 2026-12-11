@@ -18,7 +18,7 @@ overview: |-
   * A **child** DaemonSet, on every node including the control plane, that collects node, container and kubelet metrics and streams them to the parent. To see the whole node, it runs with the host network, host PID and IPC namespaces, the `SYS_ADMIN` and `SYS_PTRACE` capabilities and an unconfined AppArmor profile, and mounts the node's `/proc`, `/sys` and `/var/log`. NKP workspace namespaces allow privileged pods by default.
   * A **k8s-state** Deployment that collects cluster-level Kubernetes state metrics, with a 1Gi persistent volume.
 
-  Netdata's anonymous usage statistics are turned off (`DO_NOT_TRACK`).
+  Netdata's anonymous usage statistics are turned off, by mounting Netdata's opt-out file (`/etc/netdata/.opt-out-from-anonymous-statistics`) into every pod.
 
   ## Access
   The dashboard is served under `/mdr/netdata` through the NKP Traefik ingress, which terminates TLS, behind NKP's login, at:
@@ -51,6 +51,8 @@ overview: |-
   ## Notes
   The dashboard's code is loaded by the browser from Netdata Cloud (`app.netdata.cloud`). If the browser can't reach it, the dashboard falls back to the copy bundled with the Netdata parent.
 
+  Don't set the `DO_NOT_TRACK` or `DISABLE_TELEMETRY` environment variables on the parent. They make the image's entrypoint try to create the opt-out file itself, which fails because the parent runs as a non-root user, so the pod crash-loops. The mounted file already turns the statistics off.
+
   ## Configuration
   This application sets the following chart values. Overriding `ingress.hosts` replaces it rather than merging with it:
 
@@ -60,14 +62,23 @@ overview: |-
   initContainersImage:
     pullPolicy: IfNotPresent
   parent:
-    env:
-      DO_NOT_TRACK: "1"
+    configs:
+      opt-out-from-anonymous-statistics:
+        enabled: true
+        path: /etc/netdata/.opt-out-from-anonymous-statistics
+        data: ""
   child:
-    env:
-      DO_NOT_TRACK: "1"
+    configs:
+      opt-out-from-anonymous-statistics:
+        enabled: true
+        path: /etc/netdata/.opt-out-from-anonymous-statistics
+        data: ""
   k8sState:
-    env:
-      DO_NOT_TRACK: "1"
+    configs:
+      opt-out-from-anonymous-statistics:
+        enabled: true
+        path: /etc/netdata/.opt-out-from-anonymous-statistics
+        data: ""
   ingress:
     enabled: true
     annotations:
