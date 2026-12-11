@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Nothing yet
+
+## [0.5.0] - 2026-12-11
+
 ### Added
 
 - [Netdata](applications/netdata/3.7.185/) `3.7.185` (Netdata `v2.13.0`) - real-time monitoring of nodes, containers and Kubernetes, served under `/mdr/netdata` behind NKP's login. The dashboard is limited to 5 nodes unless connected to a paid Netdata Cloud plan.
