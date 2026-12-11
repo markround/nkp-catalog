@@ -20,7 +20,7 @@ spec:
         kind: HelmRepository
         name: ${releaseName}-repository
         namespace: ${releaseNamespace}
-      version: 0.34.1
+      version: 0.35.0
   install:
     createNamespace: true
     # The Vault pod is not Ready until it has been manually initialised and
