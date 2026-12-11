@@ -16,16 +16,16 @@ data:
       port: 6379
 
     # Persist data using the default StorageClass
-    dataStorage:
+    persistence:
       enabled: true
-      requestedSize: 8Gi
-      keepPvc: false
+      size: 8Gi
+      keepOnUninstall: false
 
     # RWO volume can't be shared between old and new pods during a rolling update
     deploymentStrategy: Recreate
 
     # Enable AOF so writes survive a restart, not just periodic RDB snapshots
-    valkeyConfig: |
+    extraConfig: |
       appendonly yes
 
     auth:

@@ -14,6 +14,7 @@
 - [ECK Operator](applications/eck-operator/3.6.0/) `3.5.0` -> `3.6.0`
 - [GitLab](applications/gitlab/9.11.17/) `9.11.16` -> `9.11.17` (GitLab `18.11.15`)
 - [Open WebUI](applications/open-webui/19.0.0/) `18.0.0-mdr.2` -> `19.0.0` (Open WebUI `0.13.0` -> `0.14.0`). Open WebUI 0.14.0 includes database migrations: back up its data before upgrading an existing install. See the [release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.0).
+- [Valkey](applications/valkey/1.1.1/) `0.12.1` -> `1.1.1` (Valkey `9.1.3` -> `9.2.2`). Chart 1.x renamed several values: this app now sets `persistence` instead of `dataStorage`, and `extraConfig` instead of `valkeyConfig`. Overrides using the old names must be updated, as the chart refuses to render with them. See the chart's [upgrade notes](https://github.com/valkey-io/valkey-helm/blob/main/valkey/UPGRADE.md).
 
 ## [0.4.2] - 2026-12-10
 
@@ -76,7 +77,7 @@
 - ECK Elasticsearch `0.20.0`
 - ECK Kibana `0.20.0`
 - Open WebUI `18.0.0`
-- [Valkey](applications/valkey/0.12.1/) `0.12.1`
+- Valkey `0.12.1`
 - [Vault](applications/vault/0.34.1/) `0.34.1`
 
 ### Updated
