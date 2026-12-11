@@ -28,7 +28,7 @@ My personal set of catalog applications for the Nutanix NKP platform. It serves 
 | --- | --- | --- | --- |
 | [Acme Issuers](applications/acme-issuers/0.4.1/) | 0.4.1 | tools | `oci://ghcr.io/markround/helm/acme-issuers` |
 | [Arcadians](applications/arcadians/0.1.0/) | 0.1.0 | games | _(plain manifests)_ |
-| [Argo CD](applications/argo-cd/10.18.0-mdr.1/) | 10.18.0-mdr.1 | tools | `oci://ghcr.io/argoproj/argo-helm/argo-cd` |
+| [Argo CD](applications/argo-cd/10.20.9/) | 10.20.9 | tools | `oci://ghcr.io/argoproj/argo-helm/argo-cd` |
 | [Descheduler](applications/descheduler/0.37.0/) | 0.37.0 | tools | `https://kubernetes-sigs.github.io/descheduler/` |
 | [Dynatrace Operator](applications/dynatrace-operator/1.11.1-mdr.1/) | 1.11.1-mdr.1 | observability | `https://raw.githubusercontent.com/Dynatrace/dynatrace-operator/main/config/helm/repos/stable` |
 | [ECK Elasticsearch](applications/eck-elasticsearch/0.20.0/) | 0.20.0 | observability | `https://helm.elastic.co` |

@@ -8,6 +8,7 @@
 
 ### Updated
 
+- [Argo CD](applications/argo-cd/10.20.9/) `10.18.0-mdr.1` -> `10.20.9` (Argo CD `v3.6.1` -> `v3.6.6`)
 - [GitLab](applications/gitlab/9.11.17/) `9.11.16` -> `9.11.17` (GitLab `18.11.15`)
 
 ## [0.4.2] - 2026-12-10
@@ -31,7 +32,7 @@
 
 ### Updated
 
-- [Argo CD](applications/argo-cd/10.18.0-mdr.1/) `10.12.1` -> `10.18.0-mdr.1` (chart `10.18.0`, Argo CD `v3.6.1`, unchanged)
+- Argo CD `10.12.1` -> `10.18.0-mdr.1` (chart `10.18.0`, Argo CD `v3.6.1`, unchanged)
   - The overview now notes that `global.domain` must be set to a hostname resolving to the NKP Traefik ingress, as the ingress only matches that host.
   - Argo CD's URL now includes the `/mdr/argo-cd` path, fixing SSO callbacks (Dex and OIDC) and status badge links, which previously pointed at the root of the host. The overview lists the callback URLs to register with an identity provider.
   - The overview now explains how to retrieve the initial `admin` password.
