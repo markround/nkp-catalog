@@ -32,7 +32,7 @@ My personal set of catalog applications for the Nutanix NKP platform. It serves 
 | [Descheduler](applications/descheduler/0.37.0/) | 0.37.0 | tools | `https://kubernetes-sigs.github.io/descheduler/` |
 | [Dynatrace Operator](applications/dynatrace-operator/1.11.1-mdr.1/) | 1.11.1-mdr.1 | observability | `https://raw.githubusercontent.com/Dynatrace/dynatrace-operator/main/config/helm/repos/stable` |
 | [ECK Elasticsearch](applications/eck-elasticsearch/0.21.0/) | 0.21.0 | observability | `https://helm.elastic.co` |
-| [ECK Kibana](applications/eck-kibana/0.20.0/) | 0.20.0 | observability | `https://helm.elastic.co` |
+| [ECK Kibana](applications/eck-kibana/0.21.0/) | 0.21.0 | observability | `https://helm.elastic.co` |
 | [ECK Operator](applications/eck-operator/3.6.0/) | 3.6.0 | observability | `https://helm.elastic.co` |
 | [Gatekeeper Policy Manager](applications/gatekeeper-policy-manager/0.20.2/) | 0.20.2 | security | `oci://quay.io/sighup/charts/gatekeeper-policy-manager` |
 | [GitLab](applications/gitlab/9.11.17/) | 9.11.17 | general | `oci://registry.gitlab.com/charts/charts.gitlab.io/release/gitlab` |
