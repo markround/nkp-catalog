@@ -1,0 +1,47 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${releaseName}-config-defaults
+  namespace: ${releaseNamespace}
+data:
+  values.yaml: |
+    ---
+    # Pull images only when missing, rather than on every pod start, to stay
+    # clear of Docker Hub rate limits
+    image:
+      pullPolicy: IfNotPresent
+    initContainersImage:
+      pullPolicy: IfNotPresent
+
+    # Opt out of Netdata's anonymous usage statistics
+    parent:
+      env:
+        DO_NOT_TRACK: "1"
+    child:
+      env:
+        DO_NOT_TRACK: "1"
+    k8sState:
+      env:
+        DO_NOT_TRACK: "1"
+
+    # Exposed via the NKP Traefik ingress, which terminates TLS, under
+    # /mdr/netdata on the shared NKP hostname, behind NKP's login. No host is
+    # set, so it answers on any hostname the ingress controller serves. The
+    # bare /mdr/netdata is redirected to /mdr/netdata/, then the prefix is
+    # stripped before requests reach the Netdata parent. The chart's default
+    # ingress-nginx annotations are removed by setting them to null.
+    ingress:
+      enabled: true
+      annotations:
+        kubernetes.io/ingress.class: null
+        kubernetes.io/tls-acme: null
+        traefik.ingress.kubernetes.io/router.tls: "true"
+        traefik.ingress.kubernetes.io/router.middlewares: ${workspaceNamespace}-forwardauth@kubernetescrd,${releaseNamespace}-netdata-add-slash@kubernetescrd,${releaseNamespace}-netdata-stripprefix@kubernetescrd
+        ingress.kubernetes.io/auth-response-headers: X-Forwarded-User
+      spec:
+        ingressClassName: kommander-traefik
+      path: /mdr/netdata
+      pathType: Prefix
+      hosts:
+        - ""

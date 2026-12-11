@@ -1,0 +1,92 @@
+schema: catalog.nkp.nutanix.com/v1/application-metadata
+allowMultipleInstances: false
+category:
+- observability
+description: Real-time, per-second monitoring of nodes, containers and Kubernetes
+displayName: Netdata
+licensing:
+- Ultimate
+scope:
+- workspace
+overview: |-
+  ## Overview
+  [Netdata](https://www.netdata.cloud/) collects thousands of metrics per second from every node, container and application, with zero configuration, and shows them in real-time dashboards with built-in alerts and anomaly detection.
+
+  This application deploys Netdata `v2.13.0` into the workspace namespace using the official `netdata` Helm chart:
+
+  * A **parent** Deployment that receives and stores the metrics from all the other Netdata instances, and serves the dashboard. It uses a 15Gi persistent volume for the metrics database and a 1Gi volume for the alert log, both from the default StorageClass.
+  * A **child** DaemonSet, on every node including the control plane, that collects node, container and kubelet metrics and streams them to the parent. To see the whole node, it runs with the host network, host PID and IPC namespaces, the `SYS_ADMIN` and `SYS_PTRACE` capabilities and an unconfined AppArmor profile, and mounts the node's `/proc`, `/sys` and `/var/log`. NKP workspace namespaces allow privileged pods by default.
+  * A **k8s-state** Deployment that collects cluster-level Kubernetes state metrics, with a 1Gi persistent volume.
+
+  Netdata's anonymous usage statistics are turned off (`DO_NOT_TRACK`).
+
+  ## Access
+  The dashboard is served under `/mdr/netdata` through the NKP Traefik ingress, which terminates TLS, behind NKP's login, at:
+
+  ```
+  https://<NKP HOSTNAME>/mdr/netdata/
+  ```
+
+  A link is also added to the NKP dashboard. No hostname needs to be configured: like NKP's own dashboards, the ingress answers on any hostname the NKP Traefik ingress controller serves.
+
+  ## Node limit
+  The dashboard is limited to **5 nodes** unless the parent is connected to a paid Netdata Cloud plan. Every cluster node, plus the parent and k8s-state pods, counts as a node, so the limit is reached quickly. Metrics for all nodes are still collected and stored, and alerts still run for every node. See [Netdata plans](https://learn.netdata.cloud/docs/netdata-cloud/netdata-plans) for details.
+
+  To connect the parent to Netdata Cloud, create a Secret with your claim token in the workspace namespace:
+
+  ```
+  kubectl create secret generic netdata-claim -n <WORKSPACE NAMESPACE> \
+    --from-literal=NETDATA_CLAIM_TOKEN=<TOKEN>
+  ```
+
+  Then reference it in the parent's environment:
+
+  ```
+  parent:
+    envFrom:
+      - secretRef:
+          name: netdata-claim
+  ```
+
+  ## Notes
+  The dashboard's code is loaded by the browser from Netdata Cloud (`app.netdata.cloud`). If the browser can't reach it, the dashboard falls back to the copy bundled with the Netdata parent.
+
+  ## Configuration
+  This application sets the following chart values. Overriding `ingress.hosts` replaces it rather than merging with it:
+
+  ```
+  image:
+    pullPolicy: IfNotPresent
+  initContainersImage:
+    pullPolicy: IfNotPresent
+  parent:
+    env:
+      DO_NOT_TRACK: "1"
+  child:
+    env:
+      DO_NOT_TRACK: "1"
+  k8sState:
+    env:
+      DO_NOT_TRACK: "1"
+  ingress:
+    enabled: true
+    annotations:
+      kubernetes.io/ingress.class: null
+      kubernetes.io/tls-acme: null
+      traefik.ingress.kubernetes.io/router.tls: "true"
+      traefik.ingress.kubernetes.io/router.middlewares: <WORKSPACE NAMESPACE>-forwardauth@kubernetescrd,<WORKSPACE NAMESPACE>-netdata-add-slash@kubernetescrd,<WORKSPACE NAMESPACE>-netdata-stripprefix@kubernetescrd
+      ingress.kubernetes.io/auth-response-headers: X-Forwarded-User
+    spec:
+      ingressClassName: kommander-traefik
+    path: /mdr/netdata
+    pathType: Prefix
+    hosts:
+      - ""
+  ```
+
+  Source code and documentation can be found here:
+
+  * <https://learn.netdata.cloud/>
+  * <https://github.com/netdata/helmchart>
+icon: PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMzE1IDQ2NS43SDIxMS43TDAgNDYuM2gzMDAuNWMxMTYuOC4yIDIxMS41IDk3LjQgMjExLjUgMjE3LjItLjIgMTExLjgtODguMyAyMDIuMS0xOTcgMjAyLjIiIHN0eWxlPSJmaWxsLXJ1bGU6ZXZlbm9kZDtjbGlwLXJ1bGU6ZXZlbm9kZDtmaWxsOiMwMGFiNDQiLz48L3N2Zz4=
+---
