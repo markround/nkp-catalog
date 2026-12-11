@@ -13,6 +13,7 @@
 - [ECK Kibana](applications/eck-kibana/0.21.0/) `0.20.0` -> `0.21.0` (Kibana `9.5.6`, unchanged)
 - [ECK Operator](applications/eck-operator/3.6.0/) `3.5.0` -> `3.6.0`
 - [GitLab](applications/gitlab/9.11.17/) `9.11.16` -> `9.11.17` (GitLab `18.11.15`)
+- [Open WebUI](applications/open-webui/19.0.0/) `18.0.0-mdr.2` -> `19.0.0` (Open WebUI `0.13.0` -> `0.14.0`). Open WebUI 0.14.0 includes database migrations: back up its data before upgrading an existing install. See the [release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.0).
 
 ## [0.4.2] - 2026-12-10
 
@@ -44,7 +45,7 @@
   - The chart is now installed from Dynatrace's classic Helm repository instead of the OCI registry on ECR Public, which frequently rate limits anonymous pulls. The chart itself is unchanged.
 - [Kasten K10](applications/k10/9.0.5-mdr.7/) `9.0.5-mdr.6` -> `9.0.5-mdr.7`
   - The NKP dashboard entry now reports the correct version.
-- [Open WebUI](applications/open-webui/18.0.0-mdr.2/) `18.0.0-mdr.1` -> `18.0.0-mdr.2` (chart `18.0.0`, unchanged)
+- Open WebUI `18.0.0-mdr.1` -> `18.0.0-mdr.2` (chart `18.0.0`, unchanged)
   - `WEBUI_URL` is now `https://<ingress.host>`. The chart previously set it to `http://`, as TLS is terminated by Traefik rather than configured on the ingress, which broke OAuth/SSO redirects and generated links.
   - Added an NKP dashboard link, pointing at `https://<ingress.host>/`.
 - [VictoriaMetrics Operator](applications/victoria-metrics-operator/0.68.2/) `0.68.1` -> `0.68.2` (operator `v0.75.0` -> `v0.75.2`)

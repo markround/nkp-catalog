@@ -6,7 +6,7 @@ metadata:
 spec:
   interval: 6h0m0s
   ref:
-    tag: 18.0.0
+    tag: 19.0.0
   url: oci://ghcr.io/open-webui/helm-charts/open-webui
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
