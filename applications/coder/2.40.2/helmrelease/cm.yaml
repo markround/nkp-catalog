@@ -1,0 +1,82 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${releaseName}-config-defaults
+  namespace: ${releaseNamespace}
+data:
+  values.yaml: |
+    ---
+    coder:
+      # Database connection, from the Secret CloudNativePG creates for the
+      # coder-db Cluster in this app. coder.env is a list, so an override of it
+      # replaces this entry rather than merging with it: keep it in any override.
+      env:
+        - name: CODER_PG_CONNECTION_URL
+          valueFrom:
+            secretKeyRef:
+              name: coder-db-app
+              key: uri
+
+      # The access URL and other settings come from the coder-config ConfigMap
+      # created below, so they follow coder.ingress.host. coder.env isn't
+      # rendered as a template, so it can't do that itself. Stop the chart
+      # defaulting CODER_ACCESS_URL to the in-cluster Service URL instead.
+      envUseClusterAccessURL: false
+      envFrom:
+        - configMapRef:
+            name: coder-config
+
+      # Restart Coder when coder-config changes, for example after changing the
+      # hostname, using NKP's Reloader app. Without Reloader, restart the Coder
+      # pod by hand.
+      annotations:
+        reloader.stakater.com/auto: "true"
+
+      # Exposed through the NKP Traefik ingress, which terminates TLS, rather
+      # than the chart's default LoadBalancer Service
+      service:
+        type: ClusterIP
+
+      # Coder's web UI loads its assets from absolute paths, so it can't be
+      # served under a sub-path and needs its own hostname
+      ingress:
+        enable: true
+        className: kommander-traefik
+        annotations:
+          traefik.ingress.kubernetes.io/router.tls: "true"
+        # Needs customizing
+        host: coder.example.com
+
+    # Rendered by the chart as templates, so they follow coder.ingress.host.
+    # This is a list, so an override of extraTemplates replaces both of these:
+    # keep them in any override.
+    extraTemplates:
+      # Settings loaded into Coder's environment through coder.envFrom
+      - |
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: coder-config
+          namespace: {{ .Release.Namespace }}
+        data:
+          CODER_ACCESS_URL: "https://{{ .Values.coder.ingress.host }}"
+          {{- with .Values.coder.ingress.wildcardHost }}
+          CODER_WILDCARD_ACCESS_URL: {{ . | quote }}
+          {{- end }}
+          # Opt out of Coder's usage telemetry
+          CODER_TELEMETRY_ENABLE: "false"
+      # NKP dashboard link
+      - |
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: coder-dashboard-link
+          namespace: {{ .Release.Namespace }}
+          labels:
+            kommander.d2iq.io/application: coder
+        data:
+          dashboardLink: "https://{{ .Values.coder.ingress.host }}/"
+          docsLink: "https://coder.com/docs"
+          name: Coder
+          version: "${appVersion}"

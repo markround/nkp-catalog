@@ -1,0 +1,18 @@
+---
+# A single-instance PostgreSQL cluster on a 10Gi volume from the default
+# StorageClass. CloudNativePG creates the coder database owned by the coder
+# user, and stores its credentials, including a connection URI, in the
+# coder-db-app Secret.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: coder-db
+  namespace: ${releaseNamespace}
+spec:
+  instances: 1
+  storage:
+    size: 10Gi
+  bootstrap:
+    initdb:
+      database: coder
+      owner: coder

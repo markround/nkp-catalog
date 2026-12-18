@@ -1,0 +1,107 @@
+schema: catalog.nkp.nutanix.com/v1/application-metadata
+allowMultipleInstances: false
+category:
+- general
+description: Self-hosted cloud development environments, defined as code
+displayName: Coder
+licensing:
+- Ultimate
+scope:
+- workspace
+overview: |-
+  ## Overview
+  [Coder](https://coder.com/) provides self-hosted cloud development environments. Administrators define workspaces as Terraform templates, and developers create them on demand and connect from their browser, IDE or SSH.
+
+  This application deploys Coder `2.40.2` into the workspace namespace using the official `coder` Helm chart:
+
+  * The Coder server, which serves the web UI and API and provisions workspaces. It uses the chart's default resources, requesting 2 CPUs and 4Gi of memory.
+  * A single-instance PostgreSQL database, `coder-db`, managed by the CloudNativePG operator, with a 10Gi persistent volume from the default StorageClass. The database is created and ready before Coder starts.
+
+  It depends on NKP's **CloudNativePG** application, which provides the operator.
+
+  Coder can run workspaces as pods in the workspace namespace: the chart gives Coder's service account permission to manage pods, deployments and persistent volume claims there. Coder's usage telemetry is turned off.
+
+  ## Required values
+  Coder's web UI can't be served under a path on the shared NKP hostname, unlike NKP's own dashboards. It needs its own hostname, which must resolve to the NKP Traefik ingress controller:
+
+  ```
+  coder:
+    ingress:
+      host: coder.example.com
+  ```
+
+  The Coder access URL (`https://<HOSTNAME>`) and the NKP dashboard link are set from it.
+
+  ## Initial login
+  Coder has no default account. The first user to open the Coder URL creates the **Owner** account, so do this straight after installing.
+
+  ## TLS
+  TLS is terminated by the NKP Traefik ingress. By default it uses Traefik's default certificate. Workspaces and the `coder` CLI connect to the access URL as well as browsers, and they reject a certificate they don't trust, so use a trusted certificate for the hostname.
+
+  For example, with the **Acme Issuers** application, cert-manager can issue a Let's Encrypt certificate. The hostname must be reachable from the internet for the default HTTP-01 challenge:
+
+  ```
+  coder:
+    ingress:
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-prod
+      tls:
+        enable: true
+        secretName: coder-tls
+  ```
+
+  ## Wildcard access URL (optional)
+  Some workspace applications, such as web development servers and port forwarding from the dashboard, work best on their own subdomains. To enable this, point a wildcard DNS record at the NKP Traefik ingress and set:
+
+  ```
+  coder:
+    ingress:
+      wildcardHost: "*.coder.example.com"
+  ```
+
+  Its certificate is set with `coder.ingress.tls.wildcardSecretName`. Let's Encrypt only issues wildcard certificates with a DNS-01 solver.
+
+  ## Notes
+  The database is part of this application. Uninstalling the application deletes the database and its volume, along with all Coder users, templates and workspace records.
+
+  Coder restarts automatically when its settings change, using NKP's **Reloader** application.
+
+  ## Configuration
+  This application sets the following chart values. `coder.env` and `extraTemplates` are lists, so overriding them replaces these entries rather than merging with them. Keep them in any override:
+
+  ```
+  coder:
+    env:
+      - name: CODER_PG_CONNECTION_URL
+        valueFrom:
+          secretKeyRef:
+            name: coder-db-app
+            key: uri
+    envUseClusterAccessURL: false
+    envFrom:
+      - configMapRef:
+          name: coder-config
+    annotations:
+      reloader.stakater.com/auto: "true"
+    service:
+      type: ClusterIP
+    ingress:
+      enable: true
+      className: kommander-traefik
+      annotations:
+        traefik.ingress.kubernetes.io/router.tls: "true"
+      host: coder.example.com
+  extraTemplates:
+    # The coder-config ConfigMap, setting CODER_ACCESS_URL, CODER_WILDCARD_ACCESS_URL
+    # (when coder.ingress.wildcardHost is set) and CODER_TELEMETRY_ENABLE, and
+    # the NKP dashboard link ConfigMap. See the application's source for them in full.
+  ```
+
+  Source code and documentation can be found here:
+
+  * <https://coder.com/docs>
+  * <https://github.com/coder/coder/tree/main/helm/coder>
+dependencies:
+- cloudnative-pg
+icon: PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAuODcgLTEwLjk5NSA0My4zNSA0My4zNSI+PHBhdGggZD0iTTEzLjMyMyAwLjY3OTY4OEMyMC41MzQgMC42Nzk2ODggMjQuNTc3MSA0LjA1ODMzIDI0LjcxMzYgOS4wMzEyNUwxOC40ODYxIDkuMjE5NzNDMTguMzIyIDYuNDYzMjEgMTUuODQ5NSA0LjY1Mjk4IDEzLjMyMyA0LjcwNzAzQzkuODU0MjEgNC43NzQ3MSA3LjI4Njg3IDcuMDU4MiA3LjI4Njg3IDEwLjY3OTdDNy4yODY5MiAxNC4zMDExIDkuODU0MjUgMTYuNTQzOCAxMy4zMjMgMTYuNTQzOUMxNS44NDk2IDE2LjU0MzkgMTguMjY3NiAxNC44MTQzIDE4LjU0MDggMTIuMDU3NkwyNC43NjgzIDEyLjE5MzRDMjQuNjA0MyAxNy4yNDcyIDIwLjMxNTMgMjAuNjc5NyAxMy4zMjMgMjAuNjc5N0M2LjMzMDcgMjAuNjc5NiAwLjg2Nzk4OSAxNi43NjA2IDAuODY3OTIgMTAuNjc5N0MwLjg2NzkyIDQuNTcxNzIgNi4xMTIxNSAwLjY3OTc4MSAxMy4zMjMgMC42Nzk2ODhaIiBmaWxsPSIjMDAwIi8+PHBhdGggZD0iTTQ0LjIyMjggMS4yMTg3NVYyMC4xMzc3SDI3LjgzNDFWMS4yMTg3NUg0NC4yMjI4WiIgZmlsbD0iIzAwMCIvPjwvc3ZnPg==
+---

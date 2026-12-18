@@ -1,0 +1,26 @@
+# The PostgreSQL database, managed by the CloudNativePG operator from NKP's
+# cloudnative-pg app. Applied separately so the Coder HelmRelease below can wait
+# until the database is ready, rather than Coder crash-looping until it is.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: ${releaseName}-database
+  namespace: ${releaseNamespace}
+spec:
+  interval: 6h0m0s
+  path: ./database
+  postBuild:
+    substitute:
+      releaseName: ${releaseName}
+      releaseNamespace: ${releaseNamespace}
+  prune: true
+  retryInterval: 1m0s
+  sourceRef:
+    kind: OCIRepository
+    name: ${releaseName}-source
+    namespace: ${releaseNamespace}
+  # Waits for the Cluster to report Ready, which includes pulling the PostgreSQL
+  # image and provisioning its volume
+  timeout: 10m0s
+  wait: true
+---
