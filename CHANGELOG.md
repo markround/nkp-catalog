@@ -4,11 +4,14 @@
 
 - Nothing yet
 
+## [0.5.1] - 2026-12-18
+
+- [Coder](applications/coder/2.40.2/) `2.40.2` - self-hosted cloud development environments, with a PostgreSQL database managed by NKP's CloudNativePG operator (a dependency). Needs its own hostname, set with `coder.ingress.host`.
+
 ## [0.5.0] - 2026-12-11
 
 ### Added
 
-- [Coder](applications/coder/2.40.2/) `2.40.2` - self-hosted cloud development environments, with a PostgreSQL database managed by NKP's CloudNativePG operator (a dependency). Needs its own hostname, set with `coder.ingress.host`.
 - [Netdata](applications/netdata/3.7.185/) `3.7.185` (Netdata `v2.13.0`) - real-time monitoring of nodes, containers and Kubernetes, served under `/mdr/netdata` behind NKP's login. The dashboard is limited to 5 nodes unless connected to a paid Netdata Cloud plan.
 
 ### Updated
